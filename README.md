@@ -4,7 +4,8 @@ Page unique : `index.html`.
 
 ## Ouvrir le site
 Dans `index.html`, bloc « RÉGLAGES » en bas du fichier :
-- `lienBitget` : colle le lien d'affiliation. Les boutons et le formulaire s'activent.
+- `lienAttente` : liste d'attente, utilisée tant que `lienBitget` est vide.
+- `lienBitget` : colle le lien d'inscription le jour du lancement. Les boutons et le formulaire s'activent.
 - `mentionsLegales` : éditeur, contact, hébergeur.
 - `formAcces` : Google Form qui reçoit les demandes d'accès.
 
