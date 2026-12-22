@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Indicateur SMC CRYPTOMEGA</title>
+<meta name="claude:search" content="Page d'inscription en français pour un indicateur TradingView Smart Money Concepts offert à l'ouverture d'un compte Bitget. Un graphique animé simulé montre les CHoCH, BOS, FVG et order blocks, avec des boutons pour choisir ses alertes. Fond saumon, bougies blanches et noires. Landing page, site d'affiliation.">
+<meta name="description" content="Reçois une alerte à chaque CHoCH, BOS ou FVG sur TradingView. Indicateur offert à l'ouverture d'un compte Bitget via le lien CRYPTOMEGA.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Papier saumon de la presse financière, bougies à l'encre, annotations au stylo bleu. Une seule palette, jour et nuit. */
+:root{color-scheme:light;--saumon:#ffa894;--pale:#ffe9e3;--encre:#1c0f14;--bleu:#1733d6;--blanc:#fff;--gris:#66545a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanc);color:var(--encre);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:118%;font-weight:800;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:21px;line-height:1.2;margin:0;font-weight:750}
+p{margin:0;max-width:62ch}a{color:inherit}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(64px,9vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;background:var(--encre);color:var(--blanc);font:750 18px/1.2 Archivo,Arial,sans-serif;text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.btn:hover{background:var(--bleu)}
+.btn[aria-disabled=true],.btn:disabled{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;cursor:not-allowed}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--saumon);min-height:min(100svh,980px);display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:28px;padding-block:18px}
+nav b{font-stretch:125%;font-weight:900;letter-spacing:-.02em;margin-right:auto;font-size:19px}
+nav a{text-decoration:none;font-weight:600;font-size:16px;padding-block:10px}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(16px,3vw,36px) 26px}
+h1{font-size:clamp(36px,5.1vw,64px)}
+.top p{font-size:18px}.top .btn{margin-top:18px}
+.pub{font-size:14px!important;margin-top:12px!important;line-height:1.4}
+.live{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:380px;border-top:1.5px solid var(--encre)}
+.plot{position:relative;min-height:320px}.plot canvas{position:absolute;inset:0;width:100%;height:100%}
+.side{border-left:1.5px solid var(--encre);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.side h2{font-size:18px;letter-spacing:0;font-stretch:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 13px;border:1.5px solid var(--encre);background:transparent;color:var(--encre);font:650 15px Archivo,Arial,sans-serif;border-radius:4px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--encre);color:var(--blanc)}
+#feed{list-style:none;margin:0;padding:0;display:grid;gap:8px;height:206px;overflow:hidden;align-content:start}
+#feed li{background:var(--blanc);border-radius:4px;padding:9px 12px;font-size:15px;line-height:1.3;height:63px;animation:in .3s ease-out}
+#feed b{display:block}@keyframes in{from{transform:translateY(-14px);opacity:0}}
+.sim{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:auto}
+.sim button{background:none;border:0;font:inherit;font-weight:650;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer;padding:0 4px}
+@media(max-width:860px){nav a:not(.k){display:none}.top{grid-template-columns:1fr}.live{grid-template-columns:1fr}.side{border-left:0;border-top:1.5px solid var(--encre)}}
+</style>
+<header class="hero">
+  <nav class="w" aria-label="Principale"><b>CRYPTOMEGA</b><a href="#detecte">Ce qu'il détecte</a><a href="#obtenir" class="k">L'obtenir</a><a href="#questions">Questions</a></nav>
+  <div class="w top">
+    <h1>Reçois une alerte à chaque CHoCH, BOS ou FVG</h1>
+    <div>
+      <p>Mon indicateur SMC lit la structure du marché à ta place sur TradingView. Je te l'offre quand tu ouvres ton compte Bitget avec mon lien.</p>
+      <a class="btn go" role="link" aria-disabled="true">Créer mon compte Bitget</a>
+      <p class="avant">Le bouton s'active dès l'ouverture de Bitget.</p>
+      <p class="pub">Publicité : lien d'affiliation, je touche une commission. Trader comporte un risque de perte en capital.</p>
+    </div>
+  </div>
+  <div class="live">
+    <div class="plot"><canvas id="c" role="img" aria-label="Graphique simulé en bougies où l'indicateur trace les CHoCH, BOS, fair value gaps, order blocks et plus hauts égaux"></canvas></div>
+    <aside class="side" aria-label="Démonstration des alertes">
+      <h2>Choisis tes alertes</h2>
+      <div class="chips" id="chips"></div>
+      <ul id="feed"></ul>
+      <div class="sim"><span>Démo, prix simulés</span><button id="pause" type="button">Pause</button></div>
+    </aside>
+  </div>
+</header>
+
+<style>
+.det .w>p{margin-top:16px;font-size:19px}
+#types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 48px;margin-top:56px}
+#types svg{width:100%;height:auto;display:block;background:var(--pale);border-radius:4px;margin-bottom:18px}
+#types p{margin-top:8px}
+@media(max-width:900px){#types{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}}@media(max-width:560px){#types{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="band det" id="detecte"><div class="w">
+  <h2>Il trace ce que tu cherches à la main</h2>
+  <p>Tout s'affiche directement sur ton graphique, sur l'actif et l'unité de temps que tu regardes.</p>
+  <div id="types"></div>
+</div></section>
+
+<style>
+.get{background:var(--saumon)}
+.get .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px 72px;align-items:start}
+.get ol{list-style:none;counter-reset:n;margin:40px 0 0;padding:0}
+.get li{counter-increment:n;display:grid;grid-template-columns:64px 1fr;padding-block:22px;border-top:1.5px solid var(--encre)}
+.get li::before{content:counter(n);font:850 44px/1 Archivo,Arial,sans-serif;font-stretch:125%}
+.get li p{margin-top:6px}
+.box{background:var(--blanc);border-radius:4px;padding:clamp(22px,3vw,38px)}
+.box h3{font-size:27px;font-stretch:112%}.box>p{margin-top:10px}
+form{display:grid;gap:16px;margin-top:22px}label{font-weight:650;display:grid;gap:6px}
+input{min-height:52px;padding:0 14px;border:1.5px solid var(--encre);border-radius:4px;font:17px Archivo,Arial,sans-serif;background:var(--blanc);color:var(--encre);width:100%}
+.small{font-size:14px;color:var(--gris);line-height:1.45}.msg{font-weight:650}.msg:empty{display:none}
+@media(max-width:860px){.get .w{grid-template-columns:1fr}}
+</style>
+<section class="band get" id="obtenir"><div class="w">
+  <div>
+    <h2>Trois étapes pour l'avoir sur ton graphique</h2>
+    <ol>
+      <li><div><h3>Ouvre ton compte Bitget avec mon lien</h3><p>C'est ce lien qui te donne droit à l'indicateur. Tu passes ensuite la vérification d'identité de Bitget.</p></div></li>
+      <li><div><h3>Envoie-moi ton UID et ton pseudo TradingView</h3><p>L'UID est le numéro affiché dans ton profil Bitget. Il me sert à vérifier ton inscription, il ne donne aucun accès à ton compte. Tu reçois un e-mail dès que ton accès est activé.</p></div></li>
+      <li><div><h3>Active tes alertes</h3><p>L'indicateur apparaît dans ton TradingView, dans les scripts sur invitation. Tu coches les signaux qui t'intéressent, tu crées une seule alerte, et tu reçois tout sur ton téléphone, ton ordinateur ou par e-mail.</p></div></li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Demande ton accès</h3>
+    <p class="avant">Le formulaire s'ouvre en même temps que Bitget.</p>
+    <p class="apres" hidden>Pas encore de compte ? <a class="lien">Crée ton compte Bitget</a>, puis reviens ici.</p>
+    <form id="acces" novalidate><fieldset disabled>
+      <label>Ton UID Bitget<input id="uid" name="uid" inputmode="numeric" pattern="[0-9]{6,14}" required></label>
+      <label>Ton pseudo TradingView<input id="tv" name="tradingview" autocomplete="off" required></label>
+      <label>Ton e-mail<input id="mail" name="email" type="email" autocomplete="email" required></label>
+      <button class="btn">Demander mon accès</button>
+    </fieldset>
+      <p class="msg" role="status"></p>
+      <p class="small">Tes informations servent uniquement à vérifier ton inscription et à activer ton accès. Je ne te demanderai jamais ton mot de passe, ta clé API ni un code reçu par SMS.</p>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.clear .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px 72px}
+.clear dl{margin:0;display:grid;gap:30px}.clear dt{font-weight:750;font-size:21px;line-height:1.25}.clear dd{margin:6px 0 0;max-width:62ch}
+.faq{background:var(--pale)}
+details{border-top:1.5px solid var(--encre)}details:last-child{border-bottom:1.5px solid var(--encre)}
+summary{cursor:pointer;padding:20px 44px 20px 0;font-weight:750;font-size:20px;line-height:1.3;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;font-weight:500}
+details[open] summary::after{content:"\2212"}details p{padding-bottom:24px}.faq .list{margin-top:40px}
+.end{background:var(--encre);color:var(--blanc)}.end .btn{margin-top:28px}.end .btn[href]{background:var(--saumon);color:var(--encre)}.end .btn[href]:hover{background:var(--blanc)}.avant{margin-top:10px}
+.end :focus-visible{outline-color:var(--saumon)}
+footer{margin-top:72px;padding-top:28px;border-top:1px solid #6d5a60;font-size:14px;color:#e4d6d2;display:grid;gap:12px}footer p{max-width:90ch}
+@media(max-width:860px){.clear .w{grid-template-columns:1fr}}
+</style>
+<section class="band clear"><div class="w">
+  <h2>Pourquoi c'est gratuit</h2>
+  <dl>
+    <div><dt>Bitget me rémunère, pas toi</dt><dd>Quand tu trades avec un compte ouvert par mon lien, je touche une part des frais que Bitget prélève. C'est ce qui finance l'indicateur.</dd></div>
+    <div><dt>Un indicateur n'est pas un conseil</dt><dd>Il signale une configuration de marché. Il ne te dit pas d'acheter ou de vendre, et une alerte ne garantit rien sur la suite du prix.</dd></div>
+    <div><dt>Ce que Bitget proposera en Europe</dt><dd>Bitget EU a annoncé son agrément européen MiCA le 21 décembre 2026, délivré en Autriche. Il ne couvre pas les futures ni les perpétuels. <span class="avant">La date d'ouverture n'est pas encore connue.</span></dd></div>
+  </dl>
+</div></section>
+
+<section class="band faq" id="questions"><div class="w">
+  <h2>Avant de t'inscrire</h2>
+  <div class="list">
+    <details><summary>Faut-il déposer de l'argent pour recevoir l'indicateur ?</summary><p>Non. Il faut ouvrir le compte avec mon lien et m'envoyer ton UID. Déposer ou trader reste ta décision.</p></details>
+    <details><summary>J'ai déjà eu un compte Bitget, est-ce que ça marche ?</summary><p>Bitget n'a pas encore précisé ce que deviennent les anciens comptes. Pour l'instant, seul un compte ouvert avec mon lien donne droit à l'indicateur.</p></details>
+    <details><summary>Ai-je besoin d'un abonnement TradingView payant ?</summary><p>Tu peux utiliser l'indicateur avec un compte gratuit. Une seule alerte TradingView suffit pour recevoir tous les signaux que tu as cochés sur un graphique. Pour en suivre plusieurs à la fois, le nombre d'alertes dépend de ta formule.</p></details>
+    <details><summary>Sur quels marchés fonctionne-t-il ?</summary><p>Il lit les bougies du graphique ouvert dans TradingView : crypto, indices, forex ou actions, sur l'unité de temps de ton choix.</p></details>
+    <details><summary>Les signaux changent-ils après coup ?</summary><p>Non. Un signal n'est tracé et envoyé qu'à la clôture de la bougie, puis il ne bouge plus. En contrepartie, un sommet ou un creux demande quelques bougies de confirmation.</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="band end"><div class="w">
+  <h2>Ne surveille plus tes graphiques toute la journée</h2>
+  <a class="btn go" role="link" aria-disabled="true">Créer mon compte Bitget</a>
+      <p class="avant">Le bouton s'active dès l'ouverture de Bitget.</p>
+  <footer>
+    <p>Site indépendant édité par CRYPTOMEGA. Il n'est ni édité ni validé par Bitget ou TradingView. Contenu publicitaire comportant des liens d'affiliation rémunérés.</p>
+    <p>Les crypto-actifs sont volatils. Tu peux perdre tout le capital investi. Rien sur cette page n'est un conseil en investissement.</p>
+    <p>Contact et suppression de tes données : <a class="mel"></a></p>
+    <p id="legal" hidden></p>
+  </footer>
+</div></section>
+
+<script>
+{
+/* ============ RÉGLAGES : la seule partie à modifier ============ */
+const CONFIG = {
+  lienBitget: "",   // colle ton lien d'affiliation ici : tout le site passe en mode « ouvert »
+  email: "contact.cryptomega@gmail.com", // contact affiché en bas de page
+  // Google Form qui reçoit les demandes. Si action est vide, le site ouvre un e-mail prérempli à la place.
+  // action = adresse finissant par /formResponse, champs = identifiants entry.xxxxx
+  formAcces: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSd-ntHqvn4sXOSQKms7Ci8RqXrRS0fC4oQTZQUGP7zG--r4gA/formResponse",
+    champs: { uid: "entry.668487843", tradingview: "entry.1954693961", email: "entry.1647723868" }
+  },
+  mentionsLegales: "" // éditeur, contact, hébergeur
+};
+/* =============================================================== */
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+
+$('.mel').textContent = CONFIG.email; $('.mel').href = 'mailto:' + CONFIG.email;
+if (/^https:\/\//.test(CONFIG.lienBitget)) {
+  $$('.go,.lien').forEach(a => { a.href = CONFIG.lienBitget; a.target = '_blank'; a.rel = 'sponsored noopener'; a.removeAttribute('aria-disabled'); a.removeAttribute('role'); });
+  $$('.avant').forEach(e => e.hidden = true); $$('.apres').forEach(e => e.hidden = false);
+  $('#acces fieldset').disabled = false;
+}
+if (CONFIG.mentionsLegales) { $('#legal').textContent = CONFIG.mentionsLegales; $('#legal').hidden = false; }
+
+const f = $('#acces'), msg = f.querySelector('.msg'), erreurs = {
+  uid: 'Entre ton UID : uniquement des chiffres, visibles dans ton profil Bitget.',
+  tradingview: 'Entre ton pseudo TradingView.',
+  email: 'Entre une adresse e-mail complète, par exemple nom@mail.fr.' };
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const el = f.elements, bad = [...el].find(x => x.name && !x.checkValidity());
+  if (bad) { msg.textContent = erreurs[bad.name]; bad.focus(); return; }
+  const v = { uid: el.uid.value.trim(), tradingview: el.tradingview.value.trim(), email: el.email.value.trim() }, { action, champs } = CONFIG.formAcces;
+  if (!action) { // sans Google Form : ouvre un e-mail déjà rédigé
+    const corps = `UID Bitget : ${v.uid}\nPseudo TradingView : ${v.tradingview}\nE-mail : ${v.email}`;
+    msg.textContent = `Ton e-mail est prêt, il ne reste qu'à l'envoyer. S'il ne s'ouvre pas, écris à ${CONFIG.email} avec ton UID et ton pseudo TradingView.`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Accès indicateur SMC')}&body=${encodeURIComponent(corps)}`; return;
+  }
+  const d = new FormData(); for (const k in champs) if (champs[k]) d.append(champs[k], v[k]);
+  try { await fetch(action, { method: 'POST', mode: 'no-cors', body: d }); f.reset(); msg.textContent = "Demande envoyée. Je vérifie ton UID, puis tu reçois un e-mail quand ton accès est activé."; }
+  catch { msg.textContent = "L'envoi a échoué. Vérifie ta connexion et réessaie."; }
+});
+
+/* ---------- Schémas des signaux. Bougies : [ouverture, haut, bas, clôture] ---------- */
+const T = [
+ ['CHoCH','Changement de caractère. Le prix casse le dernier sommet d\'une baisse, ou le dernier creux d\'une hausse : la tendance peut tourner.',
+  [[80,84,66,68],[68,70,52,55],[55,69,53,66],[66,67,44,46],[46,48,30,33],[33,46,31,44],[44,58,42,56],[56,82,54,79]],{l:[69,2,7.4,'CHoCH']}],
+ ['BOS','Cassure de structure. Le prix dépasse le dernier sommet d\'une hausse, ou le dernier creux d\'une baisse : la tendance continue.',
+  [[18,34,16,32],[32,50,30,47],[47,56,45,53],[53,54,38,40],[40,43,33,36],[36,52,34,50],[50,72,48,70],[70,84,67,81]],{l:[56,2,6.4,'BOS']}],
+ ['Fair value gap','Un mouvement si rapide qu\'il laisse un vide entre trois bougies. Le prix revient souvent tester ces zones, sans que ce soit systématique.',
+  [[28,36,24,33],[33,37,28,30],[30,36,27,34],[34,72,33,69],[69,82,56,78],[78,84,70,73],[73,75,60,63],[63,78,59,76]],{z:[36,56,2.6,8,'FVG']}],
+ ['Order block','La dernière bougie opposée avant une forte impulsion. Tu es aussi alerté quand la zone est cassée.',
+  [[52,55,44,47],[47,50,38,41],[41,43,26,29],[29,52,28,50],[50,70,48,67],[67,72,56,58],[58,60,44,47],[47,68,42,66]],{z:[26,43,1.6,8,'OB']}],
+ ['Sommets et creux égaux','Deux sommets ou deux creux au même niveau (EQH et EQL). Beaucoup d\'ordres stop se placent juste derrière. Tu es aussi alerté quand une mèche va les chercher.',
+  [[30,48,28,46],[46,72,44,64],[64,66,50,52],[52,54,40,43],[43,56,41,54],[54,72,52,65],[65,67,54,56],[56,60,46,49]],{l:[72,1,5.4,'EQH']}],
+ ['Niveaux jour, semaine, mois','Le plus haut et le plus bas des périodes précédentes, tracés d\'office pour situer le prix.',
+  [[44,60,40,56],[56,78,53,62],[62,65,46,49],[49,52,22,34],[34,48,31,46],[46,58,44,55],[55,64,50,53],[53,68,51,66]],{l:[78,1,8,'Haut de la veille'],m:[22,3,8,'Bas de la veille']}]
+];
+const X = i => 34 + i * 36, Y = v => 200 - v * 1.85;
+$('#types').innerHTML = T.map(([t, d, k, m]) => {
+  let s = '';
+  if (m.z) { const [a, b, x1, x2, n] = m.z; s += `<rect x="${X(x1)}" y="${Y(b)}" width="${X(x2) - X(x1)}" height="${Y(a) - Y(b)}" fill="#1733d6" fill-opacity=".2"/><text x="${X(5.6)}" y="${(Y(a) + Y(b)) / 2 + 5}" text-anchor="middle">${n}</text>`; }
+  s += k.map(([o, h, l, c], i) => `<path d="M${X(i)} ${Y(h)}V${Y(l)}" stroke="#1c0f14" stroke-width="2"/><rect x="${X(i) - 10}" y="${Y(Math.max(o, c))}" width="20" height="${Math.max(2, Math.abs(o - c) * 1.85)}" fill="${c > o ? '#fff' : '#1c0f14'}" stroke="#1c0f14" stroke-width="2"/>`).join('');
+  for (const q of [m.l, m.m]) if (q) { const lo = q === m.m; s += `<path d="M${X(q[1])} ${Y(q[0])}H${X(q[2])}" stroke="#1733d6" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${X((q[1] + q[2]) / 2)}" y="${Y(q[0]) + (lo ? 19 : -8)}" text-anchor="middle">${q[3]}</text>`; }
+  return `<article><svg viewBox="0 0 330 200" aria-hidden="true" font-family="Archivo,Arial" font-size="15" font-weight="700"><g fill="#1733d6">${s}</g></svg><h3>${t}</h3><p>${d}</p></article>`;
+}).join('');
+
+/* ---------- Démo : marché simulé + détection écrite pour ce site ---------- */
+const on = { CHoCH: true, BOS: true, FVG: true, OB: true, EQ: true };
+const nom = { CHoCH: 'CHoCH', BOS: 'BOS', FVG: 'FVG', OB: 'Order block', EQ: 'EQH / EQL' };
+let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gauss = () => rnd() + rnd() + rnd() - 1.5;
+let K = [], marks = [], alerts = [], top_ = null, bot = null, dir = 0, drift = .5, left = 14, price = 1000;
+const fmt = v => v.toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+
+function bougie() {
+  if (--left < 0) { left = 5 + rnd() * 9 | 0; drift = (drift > 0 ? -1 : 1) * (.2 + rnd() * .6) * (rnd() < .3 ? -1 : 1); if (price > 1120) drift = -.8; if (price < 880) drift = .8; }
+  const force = rnd() < .08 ? 2.6 : 1, o = price, c = o + (drift * 2.6 + gauss() * 6.5) * force;
+  price = c;
+  return { o, c, h: Math.max(o, c) + rnd() * 2.6, l: Math.min(o, c) - rnd() * 2.6 };
+}
+function alerte(k, t, d) { alerts.unshift({ k, t, d }); alerts.length = Math.min(alerts.length, 40); }
+function casser(piv, i, up) {
+  const k = dir && dir !== (up ? 1 : -1) ? 'CHoCH' : 'BOS'; dir = up ? 1 : -1; piv.ok = true;
+  marks.push({ k, a: piv.i, b: i, y: piv.y, up });
+  alerte(k, `${k} ${up ? 'haussier' : 'baissier'}`, `Clôture ${up ? 'au-dessus' : 'en dessous'} de ${fmt(piv.y)}`);
+  for (let j = i - 1; j >= Math.max(0, piv.i); j--) if (up ? K[j].c < K[j].o : K[j].c > K[j].o) {
+    marks.push({ k: 'OB', a: j, b: null, hi: K[j].h, lo: K[j].l, up, n: 'OB' });
+    alerte('OB', `Order block ${up ? 'haussier' : 'baissier'}`, `Zone ${fmt(K[j].l)} à ${fmt(K[j].h)}`); break;
+  }
+}
+function pivot(i, up) {
+  const p = i - 3; if (p < 3) return;
+  const v = j => up ? K[j].h : -K[j].l;
+  for (let j = p - 3; j <= i; j++) if (j !== p && v(j) >= v(p)) return;
+  const y = up ? K[p].h : K[p].l, old = up ? top_ : bot;
+  if (old && !old.ok && Math.abs(old.y - y) < 1.6) {
+    const n = up ? 'EQH' : 'EQL'; marks.push({ k: 'EQ', a: old.i, b: p, y, up, n });
+    alerte('EQ', up ? 'Sommets égaux (EQH)' : 'Creux égaux (EQL)', `Autour de ${fmt(y)}`);
+  }
+  if (up) top_ = { i: p, y }; else bot = { i: p, y };
+}
+function analyser() { // appelée à la clôture de chaque bougie
+  const i = K.length - 1, k = K[i];
+  for (const m of marks) if (m.hi && m.b === null && (m.up ? k.c < m.lo : k.c > m.hi)) m.b = i;
+  pivot(i, true); pivot(i, false);
+  if (top_ && !top_.ok && k.c > top_.y) casser(top_, i, true);
+  if (bot && !bot.ok && k.c < bot.y) casser(bot, i, false);
+  if (i > 1) {
+    const g = K[i - 2], up = k.l - g.h > 2.4, dn = g.l - k.h > 2.4;
+    if (up || dn) { const lo = up ? g.h : k.h, hi = up ? k.l : g.l;
+      marks.push({ k: 'FVG', a: i - 1, b: null, hi, lo, up, n: 'FVG' }); alerte('FVG', `FVG ${up ? 'haussier' : 'baissier'}`, `Vide de ${fmt(lo)} à ${fmt(hi)}`); }
+  }
+  if (K.length > 600) { K.splice(0, 300); const s = o => { o.a -= 300; if (o.b !== null) o.b -= 300; }; marks.forEach(s); marks = marks.filter(m => m.b === null || m.b > 0); for (const p of [top_, bot]) if (p) p.i -= 300; }
+}
+for (let n = 0; n < 150; n++) { K.push(bougie()); analyser(); }
+
+const cv = $('#c'), g = cv.getContext('2d'); let W = 0, H = 0, live = null, t = 0, run = !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, lo_ = null, hi_ = null;
+function dessiner() {
+  if (!W) return;
+  g.clearRect(0, 0, W, H);
+  const pas = W < 600 ? 13 : 17, droite = 74, nb = Math.ceil((W - droite) / pas), all = live ? [...K, live] : K;
+  const fin = all.length - 1, deb = Math.max(0, fin - nb), vue = all.slice(deb);
+  const a = Math.min(...vue.map(k => k.l)), b = Math.max(...vue.map(k => k.h));
+  lo_ = lo_ === null || !run ? a : lo_ + (a - lo_) * .12; hi_ = hi_ === null || !run ? b : hi_ + (b - hi_) * .12;
+  const x = i => W - droite - (fin - i) * pas, y = v => 34 + (hi_ - v) / (hi_ - lo_) * (H - 68);
+  g.font = '700 13px Archivo,Arial'; g.textBaseline = 'middle';
+  // zones encore actives : les 3 plus récentes de chaque type
+  for (const k of ['OB', 'FVG']) if (on[k]) for (const m of marks.filter(m => m.k === k && m.b === null).slice(-3)) {
+    const x1 = Math.max(0, x(m.a) - pas / 2), y1 = y(m.hi), h = Math.max(3, y(m.lo) - y1);
+    g.fillStyle = k === 'OB' ? 'rgba(23,51,214,.26)' : 'rgba(255,255,255,.5)'; g.fillRect(x1, y1, W - droite + 10 - x1, h);
+  }
+  g.lineWidth = 1.5; g.strokeStyle = '#1c0f14';
+  for (let i = deb; i <= fin; i++) { const k = all[i], X = Math.round(x(i)), w = pas - 6;
+    g.beginPath(); g.moveTo(X, y(k.h)); g.lineTo(X, y(k.l)); g.stroke();
+    const yt = y(Math.max(k.o, k.c)), h = Math.max(1.5, Math.abs(y(k.o) - y(k.c)));
+    g.fillStyle = k.c >= k.o ? '#fff' : '#1c0f14'; g.fillRect(X - w / 2, yt, w, h); g.strokeRect(X - w / 2, yt, w, h);
+  }
+  const pris = [], etiq = (s, X, Y, col) => { const w = g.measureText(s).width; X = Math.max(4, Math.min(X, W - droite - w)); // évite les textes superposés
+    if (pris.some(p => X < p[0] + p[2] + 4 && X + w + 4 > p[0] && Math.abs(Y - p[1]) < 15)) return; pris.push([X, Y, w]);
+    g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#ffa894'; g.strokeText(s, X, Y); g.fillStyle = col; g.fillText(s, X, Y); };
+  for (const m of [...marks].reverse()) if (on[m.k] && !m.hi && m.b >= deb) {
+    const x1 = Math.max(0, x(m.a)), x2 = x(m.b), Y = y(m.y);
+    g.lineWidth = 2; g.strokeStyle = '#1733d6'; g.setLineDash(m.k === 'EQ' ? [3, 4] : m.k === 'BOS' ? [] : [7, 4]);
+    g.beginPath(); g.moveTo(x1, Y); g.lineTo(x2, Y); g.stroke(); g.setLineDash([]);
+    const s = m.n || m.k; etiq(s, (x1 + x2 - g.measureText(s).width) / 2, Y + (m.up ? -11 : 12), '#1733d6');
+  }
+  for (const k of ['OB', 'FVG']) if (on[k]) for (const m of marks.filter(m => m.k === k && m.b === null).slice(-3)) etiq(m.n, W - droite - 32, (y(m.hi) + y(m.lo)) / 2, '#1c0f14');
+  const p = all[fin].c, Y = y(p); g.fillStyle = '#1c0f14'; g.fillRect(W - 64, Y - 12, 64, 24); g.fillStyle = '#fff'; g.fillText(fmt(p), W - 58, Y + 1);
+}
+let sig = '';
+function fil() {
+  const l = alerts.filter(a => on[a.k]).slice(0, 3), s = l.map(a => a.t + a.d).join('|'); if (s === sig) return; sig = s;
+  $('#feed').innerHTML = l.length ? l.map(a => `<li><b>${a.t}</b>${a.d}</li>`).join('') : '<li><b>Aucune alerte active</b>Choisis au moins un signal.</li>';
+}
+$('#chips').innerHTML = Object.keys(on).map(k => `<button type="button" data-k="${k}" aria-pressed="true">${nom[k]}</button>`).join('');
+$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; on[k] = !on[k]; b.setAttribute('aria-pressed', on[k]); fil(); dessiner(); });
+const pb = $('#pause'), lib = () => pb.textContent = run ? 'Pause' : 'Lancer'; lib();
+pb.addEventListener('click', () => { run = !run; lib(); });
+const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); dessiner(); }); ro.observe(cv);
+const io = new IntersectionObserver(e => seen = e[0].isIntersecting); io.observe(cv);
+let cible = null, prev = 0;
+function boucle(now) {
+  requestAnimationFrame(boucle); const dt = Math.min(60, now - prev); prev = now;
+  if (!run || !seen) return;
+  if (!cible) { cible = bougie(); t = 0; }
+  t += dt / 1100; const u = Math.min(1, t), c = u < 1 ? cible.o + (cible.c - cible.o) * u + Math.sin(u * 19) * (1 - u) * 1.6 : cible.c;
+  live = { o: cible.o, c, h: Math.max(cible.o, c, live && live.o === cible.o ? live.h : -1e9), l: Math.min(cible.o, c, live && live.o === cible.o ? live.l : 1e9) };
+  if (u >= 1) { K.push(cible); cible = live = null; analyser(); fil(); }
+  dessiner();
+}
+fil(); requestAnimationFrame(boucle); document.fonts?.ready.then(dessiner);
+}
+</script>
+</body>
+</html>
