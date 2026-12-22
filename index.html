@@ -58,7 +58,7 @@ h1{font-size:clamp(36px,5.1vw,64px)}
   <div class="w top">
     <h1>Reçois une alerte à chaque CHoCH, BOS ou FVG</h1>
     <div>
-      <p>Mon indicateur SMC lit la structure du marché à ta place sur TradingView. Je te l'offre quand tu ouvres ton compte Bitget avec mon lien.</p>
+      <p>Mon indicateur SMC lit la structure du marché à ta place sur TradingView. Je te l'offre quand tu ouvres un nouveau compte Bitget avec mon lien et que ton identité est vérifiée.</p>
       <a class="btn go" role="link" aria-disabled="true">Créer mon compte Bitget</a>
       <p class="avant">Le bouton s'active dès l'ouverture de Bitget.</p>
       <p class="pub">Publicité : lien d'affiliation, je touche une commission. Trader comporte un risque de perte en capital.</p>
@@ -107,15 +107,15 @@ input{min-height:52px;padding:0 14px;border:1.5px solid var(--encre);border-radi
   <div>
     <h2>Trois étapes pour l'avoir sur ton graphique</h2>
     <ol>
-      <li><div><h3>Ouvre ton compte Bitget avec mon lien</h3><p>C'est ce lien qui te donne droit à l'indicateur. Tu passes ensuite la vérification d'identité de Bitget.</p></div></li>
-      <li><div><h3>Envoie-moi ton UID et ton pseudo TradingView</h3><p>L'UID est le numéro affiché dans ton profil Bitget. Il me sert à vérifier ton inscription, il ne donne aucun accès à ton compte. Tu reçois un e-mail dès que ton accès est activé.</p></div></li>
+      <li><div><h3>Ouvre un nouveau compte Bitget et vérifie ton identité</h3><p>Passe par mon lien, puis termine la vérification d'identité (KYC) avec ta pièce d'identité. Sans KYC validé, je ne peux pas activer ton accès.</p></div></li>
+      <li><div><h3>Envoie-moi ton UID et ton pseudo TradingView</h3><p>Fais-le une fois ton KYC validé. L'UID est le numéro affiché dans ton profil Bitget. Il me sert à vérifier ton inscription, il ne donne aucun accès à ton compte. Tu reçois un e-mail dès que ton accès est activé.</p></div></li>
       <li><div><h3>Active tes alertes</h3><p>L'indicateur apparaît dans ton TradingView, dans les scripts sur invitation. Tu coches les signaux qui t'intéressent, tu crées une seule alerte, et tu reçois tout sur ton téléphone, ton ordinateur ou par e-mail.</p></div></li>
     </ol>
   </div>
   <div class="box">
     <h3>Demande ton accès</h3>
     <p class="avant">Le formulaire s'ouvre en même temps que Bitget.</p>
-    <p class="apres" hidden>Pas encore de compte ? <a class="lien">Crée ton compte Bitget</a>, puis reviens ici.</p>
+    <p class="apres" hidden>Ton compte doit être ouvert et ton identité vérifiée. Pas encore de compte ? <a class="lien">Crée ton compte Bitget</a>, puis reviens ici.</p>
     <form id="acces" novalidate><fieldset disabled>
       <label>Ton UID Bitget<input id="uid" name="uid" inputmode="numeric" pattern="[0-9]{6,14}" required></label>
       <label>Ton pseudo TradingView<input id="tv" name="tradingview" autocomplete="off" required></label>
@@ -153,8 +153,9 @@ footer{margin-top:72px;padding-top:28px;border-top:1px solid #6d5a60;font-size:1
 <section class="band faq" id="questions"><div class="w">
   <h2>Avant de t'inscrire</h2>
   <div class="list">
-    <details><summary>Faut-il déposer de l'argent pour recevoir l'indicateur ?</summary><p>Non. Il faut ouvrir le compte avec mon lien et m'envoyer ton UID. Déposer ou trader reste ta décision.</p></details>
-    <details><summary>J'ai déjà eu un compte Bitget, est-ce que ça marche ?</summary><p>Bitget n'a pas encore précisé ce que deviennent les anciens comptes. Pour l'instant, seul un compte ouvert avec mon lien donne droit à l'indicateur.</p></details>
+    <details><summary>Faut-il déposer de l'argent pour recevoir l'indicateur ?</summary><p>Non. Il faut ouvrir le compte avec mon lien, valider ton KYC et m'envoyer ton UID. Déposer ou trader reste ta décision.</p></details>
+    <details><summary>J'ai déjà eu un compte Bitget, est-ce que ça marche ?</summary><p>Non. Bitget a fermé les comptes français le 31 mars 2026, et l'offre est réservée aux nouveaux comptes : ouvres-en un avec mon lien et refais la vérification d'identité.</p></details>
+    <details><summary>Pourquoi dois-je vérifier mon identité ?</summary><p>C'est Bitget qui la demande, comme toute plateforme agréée en Europe. Tu envoies tes documents à Bitget uniquement. Ne me les envoie jamais.</p></details>
     <details><summary>Ai-je besoin d'un abonnement TradingView payant ?</summary><p>Tu peux utiliser l'indicateur avec un compte gratuit. Une seule alerte TradingView suffit pour recevoir tous les signaux que tu as cochés sur un graphique. Pour en suivre plusieurs à la fois, le nombre d'alertes dépend de ta formule.</p></details>
     <details><summary>Sur quels marchés fonctionne-t-il ?</summary><p>Il lit les bougies du graphique ouvert dans TradingView : crypto, indices, forex ou actions, sur l'unité de temps de ton choix.</p></details>
     <details><summary>Les signaux changent-ils après coup ?</summary><p>Non. Un signal n'est tracé et envoyé qu'à la clôture de la bougie, puis il ne bouge plus. En contrepartie, un sommet ou un creux demande quelques bougies de confirmation.</p></details>
