@@ -196,6 +196,9 @@ if (/^https:\/\//.test(CONFIG.lienBitget)) {
   $$('.avant').forEach(e => e.hidden = true); $$('.apres').forEach(e => e.hidden = false);
   $('#acces fieldset').disabled = false;
 }
+// Adresse du site suivie de #test : ouvre le formulaire pour l'essayer avant le lancement
+const essai = () => { if (location.hash === '#test') { $('#acces fieldset').disabled = false; $('#obtenir').scrollIntoView(); } };
+essai(); addEventListener('hashchange', essai);
 if (CONFIG.mentionsLegales) { $('#legal').textContent = CONFIG.mentionsLegales; $('#legal').hidden = false; }
 
 const f = $('#acces'), msg = f.querySelector('.msg'), erreurs = {
