@@ -101,6 +101,19 @@ h1{font-size:clamp(36px,5.1vw,64px)}
 form{display:grid;gap:16px;margin-top:22px}label{font-weight:650;display:grid;gap:6px}
 input{min-height:52px;padding:0 14px;border:1.5px solid var(--encre);border-radius:4px;font:17px Archivo,Arial,sans-serif;background:var(--blanc);color:var(--encre);width:100%}
 .small{font-size:14px;color:var(--gris);line-height:1.45}.msg{font-weight:650}.msg:empty{display:none}
+/* confirmation : une bougie casse le niveau, puis la coche se dessine */
+#ok{display:none}.box.fini{display:grid;align-content:center}.box.fini>*{display:none}.box.fini>#ok{display:block}
+#ok svg{width:100%;max-width:340px;height:auto;display:block;margin-bottom:22px;overflow:visible}
+#ok h3:focus{outline:0}#ok p{margin-top:10px}
+#ok dl{margin:20px 0 0;border-top:1.5px solid var(--encre)}#ok dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #d9ccc9}
+#ok dt{color:var(--gris);flex:none}#ok dd{margin:0;font-weight:650;overflow-wrap:anywhere;text-align:right}
+#ok button{background:none;border:0;padding:0;min-height:44px;margin-top:8px;font:600 16px Archivo,Arial,sans-serif;color:inherit;text-decoration:underline;cursor:pointer}
+#ok .b{transform-box:fill-box;transform-origin:bottom;animation:monte .32s ease-out backwards}
+#ok .g{animation:monte .75s cubic-bezier(.2,.9,.3,1) .55s backwards}
+#ok .n{stroke-dasharray:240;animation:trace .5s ease-out .1s backwards}
+#ok .v{stroke-dasharray:60;animation:trace2 .35s ease-out 1.25s backwards}
+#ok .t{animation:vient .4s ease-out 1.35s backwards}
+@keyframes monte{from{transform:scaleY(0)}}@keyframes trace{from{stroke-dashoffset:240}}@keyframes trace2{from{stroke-dashoffset:60}}@keyframes vient{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:860px){.get .w{grid-template-columns:1fr}}
 </style>
 <section class="band get" id="obtenir"><div class="w">
@@ -125,6 +138,23 @@ input{min-height:52px;padding:0 14px;border:1.5px solid var(--encre);border-radi
       <p class="msg" role="status"></p>
       <p class="small">Tes informations servent uniquement à vérifier ton inscription et à activer ton accès. Je ne te demanderai jamais ton mot de passe, ta clé API ni un code reçu par SMS.</p>
     </form>
+    <div id="ok" role="status">
+      <svg viewBox="0 0 340 150" aria-hidden="true" stroke="#1c0f14" stroke-width="2.5">
+        <path class="n" d="M10 62H250" stroke="#1733d6" stroke-width="3" fill="none"/>
+        <g class="b" style="animation-delay:.05s" fill="#1c0f14"><path d="M32 70V130"/><rect x="21" y="78" width="22" height="42"/></g>
+        <g class="b" style="animation-delay:.15s" fill="#fff"><path d="M78 88V140"/><rect x="67" y="96" width="22" height="34"/></g>
+        <g class="b" style="animation-delay:.25s" fill="#1c0f14"><path d="M124 92V142"/><rect x="113" y="102" width="22" height="26"/></g>
+        <g class="b" style="animation-delay:.35s" fill="#fff"><path d="M170 74V134"/><rect x="159" y="82" width="22" height="40"/></g>
+        <g class="b g" fill="#ffa894"><path d="M250 2V134"/><rect x="222" y="14" width="56" height="106"/></g>
+        <path class="v" d="M236 68l11 12 19-25" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="t">
+        <h3 tabindex="-1">Demande envoyée</h3>
+        <p>Je vérifie ton UID et ton KYC, puis tu reçois un e-mail dès que ton accès est activé.</p>
+        <dl><div><dt>UID Bitget</dt><dd id="r-uid"></dd></div><div><dt>TradingView</dt><dd id="r-tv"></dd></div><div><dt>E-mail</dt><dd id="r-mail"></dd></div></dl>
+        <button type="button" id="refaire">Une erreur ? Refaire ma demande</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -216,9 +246,18 @@ f.addEventListener('submit', async e => {
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Accès indicateur SMC')}&body=${encodeURIComponent(corps)}`; return;
   }
   const d = new FormData(); for (const k in champs) if (champs[k]) d.append(champs[k], v[k]);
-  try { await fetch(action, { method: 'POST', mode: 'no-cors', body: d }); f.reset(); msg.textContent = "Demande envoyée. Je vérifie ton UID, puis tu reçois un e-mail quand ton accès est activé."; }
-  catch { msg.textContent = "L'envoi a échoué. Vérifie ta connexion et réessaie."; }
+  const bt = f.querySelector('.btn'), boite = f.closest('.box'); bt.disabled = true; bt.textContent = 'Envoi en cours…'; msg.textContent = '';
+  try {
+    await fetch(action, { method: 'POST', mode: 'no-cors', body: d });
+    $('#r-uid').textContent = v.uid; $('#r-tv').textContent = v.tradingview; $('#r-mail').textContent = v.email;
+    boite.style.minHeight = boite.offsetHeight + 'px'; // évite que la page saute
+    boite.classList.add('fini'); $('#ok h3').focus({ preventScroll: true }); boite.scrollIntoView({ block: 'nearest' });
+  } catch { msg.textContent = "L'envoi a échoué. Vérifie ta connexion et réessaie."; }
+  bt.disabled = false; bt.textContent = 'Demander mon accès';
 });
+
+// Revient au formulaire, encore rempli, pour corriger une faute
+$('#refaire').addEventListener('click', () => { const b = f.closest('.box'); b.classList.remove('fini'); b.style.minHeight = ''; f.elements.uid.focus(); });
 
 /* ---------- Schémas des signaux. Bougies : [ouverture, haut, bas, clôture] ---------- */
 const T = [
